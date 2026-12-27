@@ -5,3 +5,12 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Added
+
+- `Parse` (master file format via miekg/dns, `$INCLUDE` refused) and `Lint`
+  with stable finding codes for SOA/NS presence, CNAME conflicts, MX/NS/SRV
+  targets that are CNAMEs or IP addresses, missing trailing dots, dangling
+  in-zone targets, missing glue, occluded data, null MX, RRset TTL
+  mismatches, duplicates, SPF/DMARC duplicates and syntax, CAA tags and
+  flags, SOA timers, mailbox and serial.
