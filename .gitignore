@@ -1,0 +1,9 @@
+/zonelint
+/zonelint.exe
+/dist/
+*.test
+*.out
+.idea/
+.vscode/
+*.swp
+.DS_Store
