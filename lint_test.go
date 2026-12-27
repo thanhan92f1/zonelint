@@ -347,4 +347,15 @@ func TestSeverityText(t *testing.T) {
 	if string(b) != "error" || Severity(9).String() != "Severity(9)" {
 		t.Fatal("unexpected severity text")
 	}
+	for _, sev := range []Severity{Info, Warning, Error} {
+		text, _ := sev.MarshalText()
+		var back Severity
+		if err := back.UnmarshalText(text); err != nil || back != sev {
+			t.Fatalf("round trip of %s: %v, %v", sev, back, err)
+		}
+	}
+	var s Severity
+	if err := s.UnmarshalText([]byte("fatal")); err == nil {
+		t.Fatal("expected an error for an unknown severity")
+	}
 }

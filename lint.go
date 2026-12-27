@@ -45,6 +45,22 @@ func (s Severity) String() string {
 // MarshalText renders the severity as its name.
 func (s Severity) MarshalText() ([]byte, error) { return []byte(s.String()), nil }
 
+// UnmarshalText parses "info", "warning" or "error", so JSON reports can be
+// read back.
+func (s *Severity) UnmarshalText(b []byte) error {
+	switch string(b) {
+	case "info":
+		*s = Info
+	case "warning":
+		*s = Warning
+	case "error":
+		*s = Error
+	default:
+		return fmt.Errorf("unknown severity %q", b)
+	}
+	return nil
+}
+
 // Finding is one problem in the zone.
 type Finding struct {
 	Severity Severity `json:"severity"`
